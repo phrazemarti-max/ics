@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICS | International Courier Services</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f4f6f9;color:#111}
+header{background:#0b1e3a;color:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:48px;width:auto;background:#fff;padding:3px 8px;border-radius:6px}
+.logo span{font-size:16px;font-weight:900;letter-spacing:1px;line-height:1.1}
+.logo small{display:block;font-size:10px;font-weight:600;letter-spacing:2px;color:#e63946}
+nav a{color:#fff;text-decoration:none;margin-left:20px;font-weight:600;font-size:14px}
+.hero{background:#0b1e3a;color:#fff;padding:70px 5%;text-align:center}
+.hero h1{font-size:42px;line-height:1.1}
+.hero h1 span{color:#e63946}
+.hero p{margin:18px auto;max-width:650px;font-size:17px;line-height:1.6;color:#e8e8e8}
+.hero-logo img{height:80px;background:#fff;padding:8px 14px;border-radius:10px;margin-bottom:18px}
+.track-box{background:#fff;padding:22px;border-radius:12px;max-width:600px;margin:28px auto 0;color:#111}
+.track-box input{width:70%;padding:13px;border:1px solid #ccc;border-radius:8px 0 0 8px;outline:none}
+.track-box button{width:30%;padding:13px;background:#e63946;color:#fff;border:none;border-radius:0 8px 8px 0;font-weight:800;cursor:pointer}
+#result{margin-top:14px;text-align:left;font-size:14px;display:none;background:#f8f9fb;padding:14px;border-radius:8px;border-left:4px solid #0b1e3a}
+.section{padding:60px 5%;max-width:1150px;margin:auto}
+.section h2{text-align:center;font-size:30px;margin-bottom:8px;color:#0b1e3a}
+.section p.sub{text-align:center;color:#666;margin-bottom:35px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;padding:26px;border-radius:12px;text-align:center}
+.card h3{margin:12px 0 8px;color:#0b1e3a}
+.card p{color:#555;line-height:1.6;font-size:14px}
+.stats{background:#0b1e3a;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));text-align:center;padding:40px 5%}
+.stats h3{font-size:32px;color:#e63946}
+.form{background:#fff;padding:28px;border-radius:12px;max-width:600px;margin:auto}
+.form input,.form select,.form textarea{width:100%;padding:12px;margin-bottom:12px;border:1px solid #ccc;border-radius:8px}
+.form button{width:100%;padding:14px;background:#0b1e3a;color:#fff;border:none;border-radius:8px;font-weight:800;cursor:pointer}
+footer{background:#081426;color:#ccc;padding:30px 5%;text-align:center;font-size:14px}
+footer a{color:#e63946;text-decoration:none}
+footer .flogo img{height:55px;background:#fff;padding:5px 10px;border-radius:8px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo"><img src="logo.png" alt="ICS"><span>INTERNATIONAL<small>COURIER SERVICES</small></span></div>
+<nav><a href="#services">Services</a><a href="#quote">Get Quote</a><a href="#contact">Contact</a></nav>
+</header>
+
+<section class="hero">
+<div class="hero-logo"><img src="logo.png" alt="ICS"></div>
+<h1>FAST, SECURE &<br><span>WORLDWIDE DELIVERY</span></h1>
+<p>From documents to cargo — ICS delivers to over 200 countries with real-time tracking, secure handling and on-time delivery.</p>
+<div class="track-box">
+<h3>Track Your Package</h3>
+<input type="text" id="trackInput" placeholder="Enter Tracking Number e.g. ICS123456">
+<button onclick="trackPackage()">TRACK</button>
+<div id="result"></div>
+<p style="font-size:12px;color:#777;margin-top:10px">Try demo: ICS123456</p>
+</div>
+</section>
+
+<div class="stats">
+<div><h3>200+</h3><p>Countries Served</p></div>
+<div><h3>48,000+</h3><p>Deliveries Completed</p></div>
+<div><h3>24/7</h3><p>Customer Support</p></div>
+<div><h3>99% On-Time</h3><p>Delivery Rate</p></div>
+</div>
+
+<section class="section" id="services">
+<h2>Our Services</h2>
+<p class="sub">We handle every shipment with care, speed and security.</p>
+<div class="grid">
+<div class="card"><h3>✈️ Express Delivery</h3><p>Same-day and next-day express delivery for urgent documents and parcels.</p></div>
+<div class="card"><h3>🌍 International Shipping</h3><p>Door-to-door shipping to USA, UK, Canada, Europe, Asia and Africa.</p></div>
+<div class="card"><h3>📦 Cargo & Freight</h3><p>Air freight and sea freight for bulk goods, business cargo and relocation.</p></div>
+<div class="card"><h3>📄 Documents & Parcels</h3><p>Secure handling of passports, certificates, business documents and parcels.</p></div>
+</div>
+</section>
+
+<section class="section" id="quote" style="background:#fff;border-radius:16px">
+<h2>Get A Free Quote</h2>
+<p class="sub">Fill this form and we will reply by email.</p>
+<form class="form" onsubmit="sendQuote(event)">
+<input type="text" id="qName" placeholder="Your Full Name" required>
+<input type="email" id="qEmail" placeholder="Your Email" required>
+<select id="qService" required><option value="">Select Service</option><option>Express Delivery</option><option>International Shipping</option><option>Cargo & Freight</option><option>Documents & Parcels</option></select>
+<input type="text" id="qFrom" placeholder="From (City, Country)" required>
+<input type="text" id="qTo" placeholder="To (City, Country)" required>
+<button type="submit">REQUEST QUOTE</button>
+<p id="quoteMsg" style="text-align:center;margin-top:12px;color:green;display:none">Thank you! We will reply to your email shortly.</p>
+</form>
+</section>
+
+<section class="section" id="contact">
+<h2>Contact Us</h2>
+<p class="sub">Reach us anytime by email.</p>
+<div class="form" style="text-align:center">
+<p style="margin-bottom:12px"><b>Email:</b> <a href="mailto:internationalcourierservicesic@gmail.com">internationalcourierservicesic@gmail.com</a></p>
+<form onsubmit="sendContact(event)">
+<input type="text" placeholder="Your Name" required>
+<input type="email" placeholder="Your Email" required>
+<textarea rows="4" placeholder="Your Message" required></textarea>
+<button type="submit">SEND MESSAGE</button>
+<p id="contactMsg" style="margin-top:12px;color:green;display:none">Message sent!</p>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="flogo"><img src="logo.png" alt="ICS"></div>
+<p><b style="color:#fff">ICS INTERNATIONAL COURIER SERVICES</b></p>
+<p style="margin-top:8px">Email: <a href="mailto:internationalcourierservicesic@gmail.com">internationalcourierservicesic@gmail.com</a></p>
+<p>© 2026 ICS International Courier Services. All Rights Reserved.</p>
+</footer>
+
+<script>
+function trackPackage(){
+  var v=document.getElementById('trackInput').value.trim().toUpperCase();
+  var r=document.getElementById('result');
+  if(!v){alert('Please enter tracking number');return;}
+  r.style.display='block';
+  if(v==='ICS123456'){
+    r.innerHTML='<b>Tracking:</b> ICS123456<br><b>From:</b> Lagos, Nigeria<br><b>To:</b> London, UK<br><b>Status:</b> IN TRANSIT - Package has left sorting facility';
+  } else {
+    r.innerHTML='<b>Tracking:</b> '+v+'<br>Not found. Email us at internationalcourierservicesic@gmail.com';
+  }
+}
+function sendQuote(e){e.preventDefault();document.getElementById('quoteMsg').style.display='block';}
+function sendContact(e){e.preventDefault();document.getElementById('contactMsg').style.display='block';}
+</script>
+</body>
+</html>
